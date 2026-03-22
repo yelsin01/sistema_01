@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login - Control Comercial</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="login-container">
+    <form id="loginForm">
+      <h2>Iniciar sesión</h2>
+      <input id="email" type="email" placeholder="Correo" required />
+      <input id="password" type="password" placeholder="Contraseña" required />
+      <div id="sucursalBox" style="display:none;">
+        <select id="sucursal"></select>
+      </div>
+      <button type="submit">Ingresar</button>
+      <p id="msg"></p>
+    </form>
+  </main>
+
+  <script src="login.js"></script>
+</body>
+</html>
+

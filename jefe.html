@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel Jefe de Sucursal</title>
+
+<style>
+/* =========================
+RESET Y BASE
+========================= */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter','Segoe UI',sans-serif;
+}
+
+body{
+background:#f1f5f9;
+color:#1e293b;
+line-height:1.4;
+}
+
+
+/* =========================
+HEADER
+========================= */
+
+.header{
+position:fixed;
+top:0;
+width:100%;
+height:64px;
+background:linear-gradient(135deg,#1e3a8a,#2563eb);
+color:white;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:0 28px;
+z-index:1000;
+box-shadow:0 6px 18px rgba(0,0,0,0.15);
+}
+
+.header h1{
+font-size:18px;
+font-weight:600;
+letter-spacing:.3px;
+}
+
+.user-info{
+display:flex;
+align-items:center;
+gap:14px;
+}
+
+.user-info span{
+font-size:14px;
+font-weight:500;
+}
+
+.user-info button{
+background:#ef4444;
+border:none;
+padding:8px 14px;
+border-radius:8px;
+color:white;
+cursor:pointer;
+font-weight:500;
+transition:0.2s;
+}
+
+.user-info button:hover{
+background:#dc2626;
+}
+
+
+/* =========================
+CONTENEDOR
+========================= */
+
+.container{
+margin-top:90px;
+padding:24px;
+max-width:1200px;
+margin-left:auto;
+margin-right:auto;
+}
+
+
+/* =========================
+BUSCADOR Y BOTONES
+========================= */
+
+.search-box{
+display:flex;
+gap:12px;
+margin-bottom:22px;
+flex-wrap:wrap;
+}
+
+.search-box input{
+flex:1;
+padding:10px 12px;
+border-radius:10px;
+border:1px solid #e2e8f0;
+background:white;
+font-size:14px;
+}
+
+.search-box input:focus{
+outline:none;
+border-color:#2563eb;
+}
+
+.search-box button{
+border:none;
+padding:10px 16px;
+border-radius:10px;
+cursor:pointer;
+font-weight:500;
+font-size:14px;
+transition:0.2s;
+}
+
+.search-box button:hover{
+transform:translateY(-1px);
+box-shadow:0 3px 10px rgba(0,0,0,0.1);
+}
+
+
+/* =========================
+TABLA PRODUCTOS
+========================= */
+
+table{
+width:100%;
+border-collapse:collapse;
+background:white;
+border-radius:14px;
+overflow:hidden;
+box-shadow:0 6px 16px rgba(0,0,0,0.06);
+}
+
+th{
+background:#2563eb;
+color:white;
+padding:12px;
+font-size:12px;
+text-transform:uppercase;
+letter-spacing:.5px;
+}
+
+td{
+padding:10px;
+border-bottom:1px solid #f1f5f9;
+font-size:14px;
+}
+
+tr:hover{
+background:#f8fafc;
+}
+
+
+/* =========================
+MODALES
+========================= */
+
+.modal{
+display:none;
+position:fixed;
+inset:0;
+background:rgba(0,0,0,0.45);
+align-items:center;
+justify-content:center;
+z-index:2000;
+}
+
+.modal-box{
+background:white;
+padding:26px;
+border-radius:12px;
+width:100%;
+max-width:1000px;
+max-height:90vh;
+overflow:auto;
+box-shadow:0 12px 30px rgba(0,0,0,0.2);
+}
+
+.modal-box h2,
+.modal-box h3{
+margin-bottom:14px;
+font-weight:600;
+color:#1e293b;
+}
+
+.modal-buttons{
+display:flex;
+justify-content:flex-end;
+gap:10px;
+margin-top:16px;
+}
+
+.modal-buttons button{
+padding:8px 14px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-weight:500;
+transition:.2s;
+}
+
+.modal-buttons button:hover{
+transform:translateY(-1px);
+}
+
+
+/* =========================
+BOTONES
+========================= */
+
+.btn-cancel{
+background:#e5e7eb;
+}
+
+.btn-cancel:hover{
+background:#d1d5db;
+}
+
+.btn-save{
+background:#16a34a;
+color:white;
+}
+
+.btn-save:hover{
+background:#15803d;
+}
+
+
+/* =========================
+ESTADISTICAS GRID
+========================= */
+
+.stats-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:22px;
+margin-top:20px;
+}
+
+
+/* =========================
+TARJETAS ESTADISTICAS
+========================= */
+
+.stat-card{
+background:white;
+padding:22px;
+border-radius:16px;
+box-shadow:0 8px 20px rgba(0,0,0,0.08);
+display:flex;
+flex-direction:column;
+align-items:center;
+text-align:center;
+transition:all .2s ease;
+}
+
+.stat-card:hover{
+transform:translateY(-4px);
+box-shadow:0 14px 28px rgba(0,0,0,0.12);
+}
+
+.stat-card h4{
+font-size:12px;
+color:#64748b;
+text-transform:uppercase;
+letter-spacing:1px;
+margin-bottom:6px;
+}
+
+.stat-card p{
+font-size:28px;
+font-weight:700;
+color:#0f172a;
+}
+
+
+/* COLORES DE TARJETAS */
+
+.stat-card:nth-child(1){border-top:4px solid #22c55e;}
+.stat-card:nth-child(2){border-top:4px solid #ef4444;}
+.stat-card:nth-child(3){border-top:4px solid #2563eb;}
+.stat-card:nth-child(4){border-top:4px solid #f59e0b;}
+.stat-card:nth-child(5){border-top:4px solid #7c3aed;}
+.stat-card:nth-child(6){border-top:4px solid #0ea5e9;}
+
+
+/* =========================
+TOP PRODUCTOS
+========================= */
+
+.stat-card ul{
+list-style:none;
+padding:0;
+margin-top:8px;
+width:100%;
+}
+
+.stat-card ul li{
+padding:6px 0;
+font-size:14px;
+border-bottom:1px solid #f1f5f9;
+display:flex;
+justify-content:space-between;
+}
+
+.stat-card ul li:last-child{
+border-bottom:none;
+}
+
+
+/* =========================
+INGRESOS POR METODO
+========================= */
+
+#ingresosMetodos{
+display:flex;
+gap:12px;
+flex-wrap:wrap;
+margin-top:10px;
+}
+
+#ingresosMetodos .stat-card{
+min-width:180px;
+flex:1;
+}
+
+
+/* =========================
+SCROLL BONITO
+========================= */
+
+::-webkit-scrollbar{
+width:8px;
+}
+
+::-webkit-scrollbar-thumb{
+background:#cbd5f5;
+border-radius:6px;
+}
+
+/* =========================
+RESPONSIVE TABLET
+========================= */
+
+@media (max-width:1024px){
+
+.container{
+padding:18px;
+}
+
+.stats-grid{
+grid-template-columns:repeat(2,1fr);
+}
+
+.search-box{
+flex-direction:column;
+}
+
+.search-box input{
+width:100%;
+}
+
+.search-box button{
+width:100%;
+}
+
+}
+
+
+/* =========================
+RESPONSIVE CELULAR
+========================= */
+
+@media (max-width:768px){
+
+.header{
+height:56px;
+padding:0 16px;
+}
+
+.header h1{
+font-size:15px;
+}
+
+.user-info span{
+display:none;
+}
+
+.container{
+margin-top:70px;
+padding:16px;
+}
+
+
+/* estadisticas en una sola columna */
+
+.stats-grid{
+grid-template-columns:1fr;
+}
+
+
+/* botones grandes */
+
+.search-box button{
+width:100%;
+font-size:15px;
+}
+
+
+/* tablas con scroll horizontal */
+
+table{
+display:block;
+overflow-x:auto;
+white-space:nowrap;
+}
+
+
+/* modales adaptados */
+
+.modal-box{
+width:95%;
+max-height:95vh;
+padding:18px;
+border-radius:12px;
+}
+
+
+/* tarjetas de estadisticas */
+
+.stat-card p{
+font-size:24px;
+}
+
+}
+
+
+/* =========================
+RESPONSIVE TELEFONOS CHICOS
+========================= */
+
+@media (max-width:480px){
+
+.header h1{
+font-size:14px;
+}
+
+.search-box input{
+font-size:14px;
+padding:9px;
+}
+
+.search-box button{
+font-size:14px;
+padding:9px;
+}
+
+.stat-card{
+padding:18px;
+}
+
+.stat-card p{
+font-size:22px;
+}
+
+td{
+font-size:13px;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+  <h1>Panel Jefe - <span id="sucursalName"></span></h1>
+  <div class="user-info">
+    <span id="userName"></span>
+    <button id="logoutBtn">Cerrar sesión</button>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="search-box">
+    <input type="text" id="searchInput" placeholder="Buscar por código o producto">
+    <button id="btnNuevoProducto" style="background:#16a34a; color:white;">➕ Nuevo Producto</button>
+    <button id="btnAgregarProducto" style="background:#2563eb; color:white;">🔍 Editar Producto</button>
+    <button id="btnVentas" style="background:#7c3aed;color:white;">🧾 Ventas</button>
+    <button id="btnEstadisticas" style="background:#ea580c;color:white;">📊 Estadísticas</button>
+  </section>
+
+  <section id="panelProductos">
+    <table>
+      <thead>
+        <tr>
+          <th>Imagen</th>
+          <th>Código</th>
+          <th>Producto</th>
+          <th>Genero</th>
+          <th>Color</th>
+          <th>Talle</th>
+          <th>Precio Compra</th>
+          <th>Precio Venta</th>
+          <th>Stock</th>
+        </tr>
+      </thead>
+      <tbody id="productBody"></tbody>
+    </table>
+  </section>
+
+</main>
+
+<!-- MODAL BUSCAR PRODUCTO -->
+<div id="modalBuscarProducto" class="modal">
+  <div class="modal-box">
+    <h3>Buscar producto para editar</h3>
+    <input id="buscarProductoInput" placeholder="Buscar producto o código">
+    <table>
+      <thead>
+        <tr>
+          <th>Código</th>
+          <th>Producto</th>
+          <th>Genero</th>
+          <th>Color</th>
+          <th>Talle</th>
+          <th>Precio Compra</th>
+          <th>Precio Venta</th>
+          <th>Acción</th>
+        </tr>
+      </thead>
+      <tbody id="resultadoBusqueda"></tbody>
+    </table>
+    <div class="modal-buttons">
+      <button id="cerrarBuscarBtn" class="btn-cancel">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL PRODUCTO MEJORADO -->
+<div id="modalProducto" class="modal">
+  <div class="modal-box" style="display:flex; flex-direction:row; gap:20px; max-width:900px; margin:auto;">
+
+    <!-- Columna izquierda: Datos del producto -->
+    <div style="flex:2; display:flex; flex-direction:column; gap:12px;">
+
+      <h3 id="modalProductoTitle">Nuevo Producto</h3>
+      <input type="hidden" id="productoIdInput">
+
+      <label for="codigoInput">Código</label>
+      <input id="codigoInput" placeholder="Código">
+
+      <label for="nombreInput">Nombre</label>
+      <input id="nombreInput" placeholder="Nombre">
+
+      <label for="generoInput">Género</label>
+      <select id="generoInput" required>
+        <option value="" disabled selected>Seleccione género</option>
+      </select>
+
+      <label for="categoriaInput">Categoría</label>
+      <select id="categoriaInput" required>
+        <option value="" disabled selected>Seleccione categoría</option>
+      </select>
+
+      <label for="subcategoriaInput">Subcategoría</label>
+      <select id="subcategoriaInput" required>
+        <option value="" disabled selected>Seleccione subcategoría</option>
+      </select>
+
+      <label for="colorInput">Color</label>
+      <select id="colorInput" required>
+        <option value="" disabled selected>Seleccione color</option>
+      </select>
+
+      <label for="talleInput">Talle</label>
+      <select id="talleInput" required>
+        <option value="">Seleccione talle</option>
+      </select>
+
+      <label for="precioVentaInput">Precio venta</label>
+      <input id="precioVentaInput" placeholder="Precio venta">
+
+      <label for="precioCompraInput">Precio compra</label>
+      <input id="precioCompraInput" placeholder="Precio compra">
+
+      <label for="stockInput">Stock</label>
+      <input id="stockInput" placeholder="Stock">
+
+      <div class="modal-buttons">
+        <button id="cancelarProductoBtn" class="btn-cancel">Cancelar</button>
+        <button id="guardarProductoBtn" class="btn-save">Guardar</button>
+      </div>
+
+    </div>
+
+    <!-- Columna derecha: Imagen del producto -->
+    <div style="flex:1; position:relative; display:flex; flex-direction:column; align-items:center;">
+      <div style="position:relative; width:100%; max-width:200px;">
+        <img id="imagenPreview" src="/imagenes/001.JPEG" style="width:100%; height:auto; border:1px solid #ccc; border-radius:8px; object-fit:contain;">
+        <button id="editarImagenBtn" style="position:absolute; top:5px; right:5px; background:#2563eb; color:white; border:none; padding:4px 8px; border-radius:6px; cursor:pointer;">✏️ Cambiar</button>
+      </div>
+      <input type="file" id="imagenFileInput" accept="image/*" style="display:none;">
+    </div>
+
+  </div>
+</div>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", async () => {
+
+const user = JSON.parse(localStorage.getItem("user"));
+if(!user) window.location.href="/login.html";
+
+document.getElementById("userName").textContent = user.nombre;
+document.getElementById("sucursalName").textContent = user.sucursal_nombre;
+
+document.getElementById("logoutBtn").onclick = () => {
+localStorage.clear();
+window.location.href="/login.html";
+};
+
+document.getElementById("editarImagenBtn").onclick = () => {
+document.getElementById("imagenFileInput").click();
+};
+
+document.getElementById("imagenFileInput").addEventListener("change", function(){
+const file = this.files[0];
+if(file){
+const reader = new FileReader();
+reader.onload = e => document.getElementById("imagenPreview").src = e.target.result;
+reader.readAsDataURL(file);
+}
+});
+
+document.getElementById("guardarProductoBtn").onclick = async () => {
+
+const productoId = document.getElementById("productoIdInput").value;
+const codigo = document.getElementById("codigoInput").value;
+
+let imagen_url = document.getElementById("imagenPreview").src;
+
+const imagenFile = document.getElementById("imagenFileInput").files[0];
+
+if(imagenFile){
+
+const formData = new FormData();
+formData.append("codigo", codigo);
+formData.append("imagen", imagenFile);
+
+const subida = await fetch("/upload-imagen",{
+method:"POST",
+body:formData
+});
+
+const resultImg = await subida.json();
+
+if(resultImg.success){
+imagen_url = resultImg.url;
+}
+
+}
+
+const data = {
+codigo: document.getElementById("codigoInput").value,
+nombre: document.getElementById("nombreInput").value,
+genero_id: document.getElementById("generoInput").value,
+categoria_id: document.getElementById("categoriaInput").value,
+subcategoria_id: document.getElementById("subcategoriaInput").value,
+color_id: document.getElementById("colorInput").value,
+talle_id: document.getElementById("talleInput").value,
+precio_venta: document.getElementById("precioVentaInput").value,
+precio_compra: document.getElementById("precioCompraInput").value,
+stock: document.getElementById("stockInput").value,
+sucursal_id: user.sucursal_id,
+imagen_url: imagen_url
+};
+
+try{
+
+let res;
+
+if(productoId){
+res = await fetch(`/jefe/productos/${productoId}`,{
+method:"PUT",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify(data)
+});
+}else{
+res = await fetch("/jefe/duplicar-producto",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify(data)
+});
+}
+
+const result = await res.json();
+
+if(result.success){
+alert(productoId ? "Producto editado correctamente" : "Producto creado correctamente");
+document.getElementById("modalProducto").style.display="none";
+cargarProductos();
+}else{
+alert(result.error || "Error al guardar");
+}
+
+}catch(err){
+console.error(err);
+alert("Error de servidor");
+}
+
+};
+
+
+
+
+
+// =============================
+// BOTON NUEVO PRODUCTO
+// =============================
+
+document.getElementById("btnNuevoProducto").onclick = () => {
+
+  document.getElementById("productoIdInput").value="";
+  document.getElementById("modalProductoTitle").textContent="Nuevo Producto";
+
+  document.getElementById("codigoInput").value="";
+  document.getElementById("nombreInput").value="";
+  document.getElementById("generoInput").value="";
+  document.getElementById("categoriaInput").value="";
+  document.getElementById("subcategoriaInput").value="";
+  document.getElementById("colorInput").value="";
+  document.getElementById("talleInput").value="";
+  document.getElementById("precioVentaInput").value="";
+  document.getElementById("precioCompraInput").value="";
+  document.getElementById("stockInput").value="";
+
+ document.getElementById("imagenPreview").src="/imagenes/001.JPEG";
+document.getElementById("imagenFileInput").value="";
+
+  document.getElementById("modalProducto").style.display="flex";
+
+};
+
+
+
+// =============================
+// EDITAR PRODUCTO
+// =============================
+
+document.getElementById("btnAgregarProducto").onclick = ()=>{
+
+  document.getElementById("modalBuscarProducto").style.display="flex";
+
+  cargarBusquedaProductos();
+
+};
+
+document.getElementById("cerrarBuscarBtn").onclick = ()=>{
+  document.getElementById("modalBuscarProducto").style.display="none";
+};
+
+document.getElementById("cancelarProductoBtn").onclick = ()=>{
+  document.getElementById("modalProducto").style.display="none";
+};
+
+
+
+// =============================
+// CARGAS INICIALES
+// =============================
+
+cargarProductos();
+cargarGenerosSelect();
+cargarCategorias();
+cargarSubcategorias();
+cargarColoresJefe();
+cargarTallesJefe();
+
+});
+
+
+// FUNCIONES
+async function cargarProductos(){
+  const res = await fetch("/jefe/productos");
+  const data = await res.json();
+  const tbody = document.getElementById("productBody");
+  tbody.innerHTML="";
+  data.forEach(p=>{
+    tbody.innerHTML+=`
+      <tr>
+        <td>
+<img src="${p.imagen_url || '/imagenes/001.JPEG'}"
+style="width:50px;height:50px;object-fit:cover;border-radius:6px;">
+</td>
+        <td>${p.codigo}</td>
+        <td>${p.producto}</td>
+        <td>${p.genero}</td>
+        <td>${p.color}</td>
+        <td>${p.talle}</td>
+        <td>${formatoARS(p.precio_compra)}</td>
+        <td>${formatoARS(p.precio_venta)}</td>
+        <td>${p.stock}</td>
+      </tr>`;
+  });
+}
+
+async function cargarBusquedaProductos(){
+  const res = await fetch("/jefe/productos");
+  const data = await res.json();
+  const tbody = document.getElementById("resultadoBusqueda");
+  tbody.innerHTML="";
+  data.forEach(p=>{
+    tbody.innerHTML+=`
+      <tr>
+        <td>${p.codigo}</td>
+        <td>${p.producto}</td>
+        <td>${p.genero}</td>
+        <td>${p.color}</td>
+        <td>${p.talle}</td>
+        <td>${formatoARS(p.precio_compra)}</td>
+        <td>${formatoARS(p.precio_venta)}</td>
+        <td>
+          <button onclick="editarProducto(${p.producto_sucursal_id})">Editar</button>
+        </td>
+      </tr>`;
+  });
+}
+
+async function editarProducto(id){
+  const res = await fetch("/jefe/productos/"+id);
+  const p = await res.json();
+
+  document.getElementById("productoIdInput").value=id;
+  document.getElementById("modalProductoTitle").textContent="Editar Producto";
+
+  document.getElementById("codigoInput").value=p.codigo;
+  document.getElementById("nombreInput").value=p.nombre;
+  document.getElementById("generoInput").value=p.genero_id||"";
+  document.getElementById("categoriaInput").value=p.categoria_id||"";
+  document.getElementById("subcategoriaInput").value=p.subcategoria_id||"";
+  document.getElementById("colorInput").value=p.color_id||"";
+  document.getElementById("talleInput").value=p.talle_id||"";
+  document.getElementById("precioVentaInput").value=p.precio_venta;
+  document.getElementById("precioCompraInput").value=p.precio_compra;
+  document.getElementById("stockInput").value=p.stock;
+  document.getElementById("imagenPreview").src = p.imagen_url || "/imagenes/001.JPEG";
+  document.getElementById("imagenFileInput").value = "";
+
+  document.getElementById("modalProducto").style.display="flex";
+  document.getElementById("modalBuscarProducto").style.display="none";
+}
+
+
+// BUSCADORES
+document.getElementById("searchInput").addEventListener("input",function(){
+  const texto=this.value.toLowerCase();
+  [...document.getElementById("productBody").rows].forEach(row=>{
+    row.style.display = [...row.cells].some(c=>c.textContent.toLowerCase().includes(texto))?"":"none";
+  });
+});
+document.getElementById("buscarProductoInput").addEventListener("input",function(){
+  const texto=this.value.toLowerCase();
+  document.querySelectorAll("#resultadoBusqueda tr").forEach(row=>{
+    row.style.display=row.textContent.toLowerCase().includes(texto)?"":"none";
+  });
+});
+
+// CARGAR SELECTS
+async function cargarGenerosSelect(){
+  const res = await fetch("/generos");
+  const data = await res.json();
+  const select=document.getElementById("generoInput");
+  select.innerHTML='<option value="" disabled selected>Seleccione género</option>';
+  data.forEach(g=>select.innerHTML+=`<option value="${g.id}">${g.nombre}</option>`);
+}
+async function cargarCategorias(){
+  const res = await fetch("/categorias");
+  const data = await res.json();
+  const select=document.getElementById("categoriaInput");
+  select.innerHTML='<option value="" disabled selected>Seleccione categoría</option>';
+  data.forEach(c=>select.innerHTML+=`<option value="${c.id}">${c.nombre}</option>`);
+}
+async function cargarSubcategorias(){
+  const res = await fetch("/subcategorias");
+  const data = await res.json();
+  const select=document.getElementById("subcategoriaInput");
+  select.innerHTML='<option value="" disabled selected>Seleccione subcategoría</option>';
+  data.forEach(sc=>select.innerHTML+=`<option value="${sc.id}">${sc.nombre}</option>`);
+}
+async function cargarColoresJefe(){
+  const res = await fetch("/jefe/colores");
+  const data = await res.json();
+  const select=document.getElementById("colorInput");
+  select.innerHTML='<option value="">Seleccione color</option>';
+  data.forEach(c=>{
+    const option=document.createElement("option");
+    option.value=c.id;
+    option.textContent=c.nombre;
+    select.appendChild(option);
+  });
+}
+async function cargarTallesJefe(){
+  const res = await fetch("/jefe/talles");
+  const data = await res.json();
+  const select=document.getElementById("talleInput");
+  select.innerHTML='<option value="">Seleccione talle</option>';
+  data.forEach(t=>{
+    const option=document.createElement("option");
+    option.value=t.id;
+    option.textContent=t.nombre;
+    select.appendChild(option);
+  });
+}
+
+
+//----------------------estadisticas--------------------//
+
+//---------------------- ESTADISTICAS Y VENTAS --------------------//
+
+async function cargarVentasJefe(desde = "", hasta = "") {
+
+  let url = "/jefe/ventas";
+
+  if (desde && hasta) {
+    url += `?desde=${desde}&hasta=${hasta}`;
+  }
+
+  const res = await fetch(url,{ credentials:"include" });
+  const ventas = await res.json();
+
+  const tabla = document.getElementById("ventasTabla");
+  tabla.innerHTML = "";
+
+  ventas.forEach(v => {
+
+    tabla.innerHTML += `
+      <tr>
+        <td style="padding:8px;border:1px solid #ccc;">${v.id}</td>
+        <td style="padding:8px;border:1px solid #ccc;">${new Date(v.fecha).toLocaleString()}</td>
+        <td style="padding:8px;border:1px solid #ccc;">${v.vendedor}</td>
+        <td style="padding:8px;border:1px solid #ccc;">${v.sucursal}</td>
+        <td style="padding:8px;border:1px solid #ccc;">${v.metodo_pago}</td>
+        <td style="padding:8px;border:1px solid #ccc;">${formatoARS(v.total)}</td>
+        <td style="padding:8px;border:1px solid #ccc;">
+          <button class="btnVerDetalle" data-id="${v.id}">Ver</button>
+        </td>
+      </tr>
+    `;
+
+  });
+
+  // EVENTO PARA BOTONES VER DETALLE
+  document.querySelectorAll(".btnVerDetalle").forEach(btn => {
+
+    btn.addEventListener("click", () => {
+
+      const id = btn.dataset.id;
+
+      verDetalle(id);
+
+    });
+
+  });
+
+  cargarTotalVentasJefe(desde,hasta);
+
+}
+
+// TOTAL VENDIDO
+async function cargarTotalVentasJefe(desde="", hasta="") {
+
+  let url = "/jefe/ventas-total";
+
+  if (desde && hasta) {
+    url += `?desde=${desde}&hasta=${hasta}`;
+  }
+
+  const res = await fetch(url,{ credentials:"include" });
+  const data = await res.json();
+
+  document.getElementById("totalVendido").textContent =
+formatoARS(data.total_vendido || 0);
+
+}
+
+function formatoARS(valor){
+return new Intl.NumberFormat("es-AR",{
+style:"currency",
+currency:"ARS",
+minimumFractionDigits:0
+}).format(valor);
+}
+
+
+// DETALLE DE VENTA
+async function verDetalle(id) {
+
+  const res = await fetch(`/jefe/ventas/${id}`,{
+    credentials:"include"
+  });
+
+  const detalles = await res.json();
+
+  const tabla = document.getElementById("detalleVentaTabla");
+  tabla.innerHTML = "";
+
+  detalles.forEach(d => {
+
+    tabla.innerHTML += `
+    <tr>
+      <td>${d.producto}</td>
+      <td>${d.color}</td>
+      <td>${d.talle}</td>
+      <td>${d.cantidad}</td>
+      <td>${formatoARS(d.precio_unitario)}</td>
+      <td>${formatoARS(d.subtotal)}</td>
+    </tr>
+    `;
+
+  });
+
+  document.getElementById("modalDetalleVenta").style.display="flex";
+
+}
+
+
+//---------------------- ESTADISTICAS --------------------//
+
+async function cargarEstadisticasJefe(filtros = {}) {
+
+  const params = {};
+
+  if (filtros.desde && filtros.hasta) {
+    params.desde = filtros.desde;
+    params.hasta = filtros.hasta;
+  }
+
+  const url =
+    "/jefe/estadisticas" +
+    (Object.keys(params).length
+      ? `?${new URLSearchParams(params)}`
+      : "");
+
+  const res = await fetch(url,{ credentials:"include" });
+  const data = await res.json();
+
+  const formatter = new Intl.NumberFormat("es-AR", {
+    style: "currency",
+    currency: "ARS"
+  });
+
+  const porcentaje =
+data.total_vendido > 0
+? ((data.ganancia_total / data.total_vendido) * 100).toFixed(1)
+: 0;
+
+document.getElementById("statPorcentaje").textContent =
+porcentaje + "%";
+
+  document.getElementById("statVendido").textContent =
+    formatter.format(data.total_vendido || 0);
+
+  document.getElementById("statCosto").textContent =
+    formatter.format(data.costo_total || 0);
+
+  document.getElementById("statGanancia").textContent =
+    formatter.format(data.ganancia_total || 0);
+
+}
+
+
+async function cargarEstadisticasProductosJefe(){
+
+const res = await fetch("/jefe/estadisticas-productos",{
+credentials:"include"
+});
+
+const data = await res.json();
+
+document.getElementById("statProductoMasVendido").textContent =
+data.mas || "-";
+
+document.getElementById("statProductoMenosVendido").textContent =
+data.menos || "-";
+
+const listaMas = document.getElementById("topMasVendidos");
+const listaMenos = document.getElementById("topMenosVendidos");
+
+listaMas.innerHTML="";
+listaMenos.innerHTML="";
+
+// TOP 5 MAS VENDIDOS
+if(Array.isArray(data.top5Mas) && data.top5Mas.length > 0){
+
+data.top5Mas.forEach(p=>{
+listaMas.innerHTML += `<li>${p.producto} (${p.total})</li>`;
+});
+
+}else{
+
+listaMas.innerHTML = "<li>No hay datos</li>";
+
+}
+
+// TOP 5 MENOS VENDIDOS
+if(Array.isArray(data.top5Menos) && data.top5Menos.length > 0){
+
+data.top5Menos.forEach(p=>{
+listaMenos.innerHTML += `<li>${p.producto} (${p.total})</li>`;
+});
+
+}else{
+
+listaMenos.innerHTML = "<li>No hay datos</li>";
+
+}
+
+}
+
+
+async function cargarIngresosPorMetodoJefe(filtros={}){
+
+let url="/jefe/ingresos-metodos";
+
+if(filtros.desde && filtros.hasta){
+url+=`?desde=${filtros.desde}&hasta=${filtros.hasta}`;
+}
+
+const res = await fetch(url,{ credentials:"include" });
+const data = await res.json();
+
+const lista = document.getElementById("ingresosMetodos");
+lista.innerHTML="";
+
+data.forEach(i=>{
+
+const total = Number(i.total_ingresado) || 0;
+
+lista.innerHTML += `
+<div class="stat-card">
+<h4>${i.metodo_pago}</h4>
+<p>${formatoARS(total)}</p>
+</div>
+`;
+
+});
+
+}
+
+
+//---------------------- BOTONES --------------------//
+
+document.getElementById("btnVentas").onclick = () => {
+
+document.getElementById("modalVentas").style.display="flex";
+
+const hoy = new Date().toISOString().split("T")[0];
+
+document.getElementById("desdeVentas").value = hoy;
+document.getElementById("hastaVentas").value = hoy;
+
+cargarVentasJefe(hoy,hoy);
+
+};
+
+document.getElementById("btnEstadisticas").onclick = () => {
+
+  document.getElementById("modalEstadisticas").style.display="flex";
+
+  cargarEstadisticasJefe();
+
+  cargarEstadisticasProductosJefe();
+
+  cargarIngresosPorMetodoJefe();
+
+};
+
+
+//---------------------- CERRAR --------------------//
+
+function cerrarVentas(){
+  document.getElementById("modalVentas").style.display="none";
+}
+
+function cerrarEstadisticas(){
+  document.getElementById("modalEstadisticas").style.display="none";
+}
+
+
+//---------------------- FILTRO --------------------//
+
+async function filtrarVentas(){
+
+const desde = document.getElementById("desdeVentas").value;
+const hasta = document.getElementById("hastaVentas").value;
+
+
+
+let url = "/jefe/ventas";
+
+if(desde && hasta){
+url += `?desde=${desde}&hasta=${hasta}`;
+}
+
+const res = await fetch(url,{
+credentials:"include"
+});
+
+const ventas = await res.json();
+
+cargarVentasJefe(desde,hasta);
+
+}
+
+
+
+
+
+</script>
+
+<div id="modalVentas" class="modal">
+<div class="modal-box">
+
+<h2>Historial de ventas</h2>
+
+<div style="margin:10px 0">
+Desde
+<input type="date" id="desdeVentas">
+
+Hasta
+<input type="date" id="hastaVentas">
+
+<button onclick="filtrarVentas()">Filtrar</button>
+</div>
+
+<div style="margin-bottom:10px">
+Total vendido: <b id="totalVendido">$0</b>
+</div>
+
+
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Fecha</th>
+<th>Vendedor</th>
+<th>sucursal</th>
+<th>Método</th>
+<th>Total</th>
+<th>Detalle</th>
+</tr>
+</thead>
+
+<tbody id="ventasTabla"></tbody>
+</table>
+
+<div class="modal-buttons">
+<button onclick="cerrarVentas()">Cerrar</button>
+</div>
+
+</div>
+</div>
+
+
+<div id="modalEstadisticas" class="modal">
+<div class="modal-box">
+
+<h2>Estadísticas de la sucursal</h2>
+
+<div class="stats-grid">
+
+<div class="stat-card">
+<h4>Total vendido</h4>
+<p id="statVendido">$0</p>
+</div>
+
+<div class="stat-card">
+<h4>Costo total</h4>
+<p id="statCosto">$0</p>
+</div>
+
+<div class="stat-card">
+<h4>Ganancia</h4>
+<p id="statGanancia">$0</p>
+</div>
+
+<div class="stat-card">
+<h4>% Ganancia</h4>
+<p id="statPorcentaje">0%</p>
+</div>
+
+<div class="stat-card">
+<h4>Producto más vendido</h4>
+<p id="statProductoMasVendido">-</p>
+</div>
+
+<div class="stat-card">
+<h4>Producto menos vendido</h4>
+<p id="statProductoMenosVendido">-</p>
+</div>
+
+<div class="stat-card">
+<h4>Top 5 más vendidos</h4>
+<ul id="topMasVendidos"></ul>
+</div>
+
+<div class="stat-card">
+<h4>Top 5 menos vendidos</h4>
+<ul id="topMenosVendidos"></ul>
+</div>
+
+
+
+</div>
+
+<h3 style="margin-top:25px">Ingresos por método</h3>
+
+<div id="ingresosMetodos" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"></div>
+
+<div class="modal-buttons">
+<button onclick="cerrarEstadisticas()">Cerrar</button>
+</div>
+
+</div>
+</div>
+
+<div id="modalDetalleVenta" class="modal">
+<div class="modal-box">
+
+<h3>Detalle de venta</h3>
+
+<table>
+<thead>
+<tr>
+<th>Producto</th>
+<th>Color</th>
+<th>Talle</th>
+<th>Cantidad</th>
+<th>Precio</th>
+<th>Subtotal</th>
+</tr>
+</thead>
+
+<tbody id="detalleVentaTabla"></tbody>
+</table>
+
+<div class="modal-buttons">
+<button onclick="document.getElementById('modalDetalleVenta').style.display='none'">
+Cerrar
+</button>
+</div>
+
+</div>
+</div>
+</body>
+</html>
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel del Vendedor</title>
+  <style>/* =================================================
+RESET Y BASE
+================================================= */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter','Segoe UI',sans-serif;
+}
+
+body{
+background:#f1f5f9;
+color:#1e293b;
+line-height:1.4;
+}
+
+
+/* =================================================
+HEADER
+================================================= */
+
+.header{
+position:fixed;
+top:0;
+width:100%;
+height:64px;
+background:linear-gradient(135deg,#1e3a8a,#2563eb);
+color:white;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:0 28px;
+z-index:1000;
+box-shadow:0 6px 18px rgba(0,0,0,0.15);
+}
+
+.header h1{
+font-size:18px;
+font-weight:600;
+letter-spacing:.3px;
+}
+
+.user-info{
+display:flex;
+align-items:center;
+gap:14px;
+}
+
+.user-info button{
+background:#ef4444;
+border:none;
+padding:8px 14px;
+border-radius:8px;
+color:white;
+cursor:pointer;
+font-weight:500;
+transition:0.2s;
+}
+
+.user-info button:hover{
+background:#dc2626;
+}
+
+
+/* =================================================
+LAYOUT
+================================================= */
+
+.container{
+margin-top:90px;
+padding:24px;
+max-width:1300px;
+margin-left:auto;
+margin-right:auto;
+}
+
+
+/* =================================================
+BUSCADOR
+================================================= */
+
+.search-box{
+display:flex;
+gap:12px;
+margin-bottom:22px;
+flex-wrap:wrap;
+}
+
+.search-box input{
+flex:1;
+padding:10px 12px;
+border-radius:10px;
+border:1px solid #e2e8f0;
+background:white;
+font-size:14px;
+}
+
+.search-box input:focus{
+outline:none;
+border-color:#2563eb;
+}
+
+.search-box button{
+background:#2563eb;
+color:white;
+border:none;
+padding:10px 16px;
+border-radius:10px;
+cursor:pointer;
+font-weight:500;
+font-size:14px;
+box-shadow:0 4px 10px rgba(37,99,235,.2);
+transition:.2s;
+}
+
+.search-box button:hover{
+transform:translateY(-2px);
+box-shadow:0 6px 14px rgba(37,99,235,.3);
+}
+
+
+/* =================================================
+TABLAS
+================================================= */
+
+table{
+width:100%;
+border-collapse:collapse;
+background:white;
+border-radius:14px;
+overflow:hidden;
+box-shadow:0 6px 16px rgba(0,0,0,0.06);
+}
+
+th{
+background:#2563eb;
+color:white;
+padding:12px;
+font-size:12px;
+text-transform:uppercase;
+letter-spacing:.5px;
+}
+
+td{
+padding:10px;
+border-bottom:1px solid #f1f5f9;
+font-size:14px;
+}
+
+tr:hover{
+background:#f8fafc;
+}
+
+
+/* =================================================
+PANEL DE VENTA
+================================================= */
+
+.venta-box{
+background:white;
+padding:28px;
+border-radius:18px;
+box-shadow:0 10px 24px rgba(0,0,0,0.08);
+}
+
+.venta-top{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:30px;
+}
+
+
+/* FORMULARIO */
+
+.venta-form{
+display:flex;
+flex-direction:column;
+gap:12px;
+}
+
+.venta-form input{
+padding:12px;
+border-radius:10px;
+border:1px solid #e2e8f0;
+font-size:14px;
+}
+
+.venta-form input:focus{
+outline:none;
+border-color:#2563eb;
+}
+
+
+/* BOTON AGREGAR */
+
+#agregarVentaBtn{
+background:#2563eb;
+color:white;
+padding:12px;
+border-radius:10px;
+border:none;
+font-weight:500;
+box-shadow:0 4px 10px rgba(37,99,235,.2);
+}
+
+#agregarVentaBtn:hover{
+transform:translateY(-2px);
+}
+
+
+/* BOTON CONFIRMAR */
+
+#confirmarVentaBtn{
+margin-top:25px;
+width:100%;
+padding:14px;
+border:none;
+border-radius:12px;
+background:#22c55e;
+color:white;
+font-size:16px;
+font-weight:600;
+box-shadow:0 6px 14px rgba(34,197,94,.3);
+}
+
+#confirmarVentaBtn:hover{
+transform:translateY(-2px);
+background:#16a34a;
+}
+
+
+/* DATOS DEL PRODUCTO */
+
+.venta-datos{
+background:#f8fafc;
+padding:16px;
+border-radius:12px;
+border:1px solid #e2e8f0;
+font-size:14px;
+}
+
+
+/* =================================================
+IMAGEN PRODUCTO
+================================================= */
+
+.venta-imagen{
+display:flex;
+justify-content:center;
+align-items:center;
+background:#fafafa;
+border-radius:12px;
+padding:15px;
+border:1px solid #e2e8f0;
+width:100%;
+max-width:420px;
+height:350px;
+margin:auto;
+}
+
+.venta-imagen img{
+width:100%;
+height:100%;
+object-fit:contain;
+}
+
+
+/* =================================================
+CARRITO
+================================================= */
+
+.venta-lista{
+margin-top:28px;
+}
+
+.venta-total{
+text-align:right;
+font-size:20px;
+font-weight:700;
+margin-top:14px;
+color:#0f172a;
+}
+
+
+/* =================================================
+BOTONES GENERALES
+================================================= */
+
+button{
+transition:0.2s;
+cursor:pointer;
+}
+
+button:hover{
+transform:translateY(-2px);
+opacity:0.95;
+}
+
+
+/* =================================================
+BOTON VOLVER
+================================================= */
+
+.btn-volver{
+background:#e2e8f0;
+padding:8px 12px;
+border-radius:8px;
+border:none;
+margin-bottom:15px;
+font-weight:500;
+}
+
+.btn-volver:hover{
+background:#cbd5f5;
+}
+
+
+/* =================================================
+RESPONSIVE TABLET
+================================================= */
+
+@media(max-width:1024px){
+
+.venta-top{
+grid-template-columns:1fr;
+}
+
+.venta-imagen{
+height:280px;
+}
+
+}
+
+
+/* =================================================
+RESPONSIVE MOVIL
+================================================= */
+
+@media(max-width:768px){
+
+.search-box{
+flex-direction:column;
+}
+
+.search-box button{
+width:100%;
+}
+
+.container{
+padding:14px;
+}
+
+.venta-imagen{
+height:230px;
+}
+
+table{
+display:block;
+overflow-x:auto;
+white-space:nowrap;
+}
+
+th,td{
+padding:8px;
+font-size:13px;
+}
+
+}
+
+
+/* =================================================
+SCROLL BONITO
+================================================= */
+
+::-webkit-scrollbar{
+width:8px;
+}
+
+::-webkit-scrollbar-thumb{
+background:#cbd5f5;
+border-radius:6px;
+}
+
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <h1>Panel del Vendedor - <span id="sucursalName"></span></h1>
+  <div class="user-info">
+    <span id="userName"></span>
+    <button id="logoutBtn">Cerrar sesión</button>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- BUSCADOR -->
+  <section class="search-box">
+    <input type="text" id="searchInput" placeholder="Buscar por código, producto, color o talle">
+    <button id="btnAbrirVenta" class="venta-btn">Generar venta</button>
+    <button id="btnHistorialVentas" class="historial-btn">📄 Historial de ventas</button>
+  </section>
+
+  <!-- PANEL PRODUCTOS -->
+  <section id="panelProductos">
+    <table>
+      <thead>
+        <tr>
+          <th>Imagen</th>
+          <th>Código</th>
+          <th>Producto</th>
+          <th>Género</th>
+          <th>Categoría</th>
+          <th>Subcategoría</th>
+          <th>Color</th>
+          <th>Talle</th>
+          <th>Precio venta</th>
+          <th>Stock</th>
+        </tr>
+      </thead>
+      <tbody id="productBody"></tbody>
+    </table>
+  </section>
+
+  <!-- PANEL VENTA -->
+  <section id="panelVenta" style="display:none;">
+    <button id="btnVolverProductos">← Volver</button>
+    <section class="venta-box">
+      <h2>Generar venta</h2>
+
+      <div class="venta-top">
+        <div class="venta-form">
+          <input type="text" id="codigoVenta" placeholder="Código del producto">
+          <input type="number" id="cantidadVenta" placeholder="Cantidad" min="1">
+          <button id="agregarVentaBtn">Agregar a la venta</button>
+
+          <div class="venta-datos">
+            <p><strong>Producto:</strong> <span id="vProducto">-</span></p>
+            <p><strong>Categoría:</strong> <span id="vCategoria">-</span></p>
+
+            <label><strong>Color:</strong>
+              <select id="vColorSelect"></select>
+            </label>
+
+            <label><strong>Talle:</strong>
+              <select id="vTalleSelect"></select>
+            </label>
+
+            <p><strong>Precio sugerido:</strong> $<span id="vPrecio">0</span></p>
+
+            <label class="precio-editable">
+              <strong>Precio de venta:</strong>
+              <input type="number" id="precioVentaInput" min="0" step="100">
+            </label>
+
+            <small id="precioError" style="color:red; display:none;">
+              ⚠ El precio no puede ser menor al precio de compra
+            </small>
+
+            <p><strong>Stock:</strong> <span id="vStock">0</span></p>
+          </div>
+        </div>
+
+        <div class="venta-imagen">
+          <img id="ventaImagen" src="/imagenes/no-image.png" width="100">
+        </div>
+      </div>
+
+      <!-- LISTA DE VENTA -->
+      <div class="venta-lista">
+        <h3>Detalle de la venta</h3>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Producto</th>
+              <th>Color</th>
+              <th>Talle</th>
+              <th>Precio</th>
+              <th>Cant.</th>
+              <th>Subtotal</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="ventaDetalle"></tbody>
+        </table>
+
+        <div class="venta-total">
+          Total: $<span id="ventaTotal">0</span>
+        </div>
+      </div>
+
+      <select id="metodoPagoSelect">
+        <option value="">Seleccione método de pago</option>
+      </select>
+
+      <button id="confirmarVentaBtn">Confirmar venta</button>
+    </section>
+  </section>
+
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  /* =========================
+     SESIÓN
+  ========================= */
+  const user = JSON.parse(localStorage.getItem("user"));
+  if (!user) window.location.href = "../login.html";
+
+  document.getElementById("userName").textContent = user.nombre || "Vendedor";
+  document.getElementById("sucursalName").textContent = user.sucursal_nombre || "";
+
+  document.getElementById("logoutBtn").onclick = () => {
+    localStorage.clear();
+    window.location.href = "../login.html";
+  };
+
+  /* =========================
+     VARIABLES
+  ========================= */
+  const productBody = document.getElementById("productBody");
+  const searchInput = document.getElementById("searchInput");
+  const codigoVentaInput = document.getElementById("codigoVenta");
+  const cantidadVentaInput = document.getElementById("cantidadVenta");
+  const precioVentaInput = document.getElementById("precioVentaInput");
+  const vProducto = document.getElementById("vProducto");
+  const vCategoria = document.getElementById("vCategoria");
+  const vColorSelect = document.getElementById("vColorSelect");
+  const vTalleSelect = document.getElementById("vTalleSelect");
+  const vPrecio = document.getElementById("vPrecio");
+  const vStock = document.getElementById("vStock");
+  const ventaImagen = document.getElementById("ventaImagen");
+  const ventaDetalle = document.getElementById("ventaDetalle");
+  const ventaTotalSpan = document.getElementById("ventaTotal");
+  const btnAbrirVenta = document.getElementById("btnAbrirVenta");
+  const btnVolverProductos = document.getElementById("btnVolverProductos");
+  const panelProductos = document.getElementById("panelProductos");
+  const panelVenta = document.getElementById("panelVenta");
+  const metodoPagoSelect = document.getElementById("metodoPagoSelect");
+
+  let productos = [];
+  let productoVenta = null;
+  let carritoVenta = [];
+
+  // AGREGAR PRODUCTO CON ENTER
+codigoVentaInput.addEventListener("keypress", function(e){
+  if(e.key === "Enter"){
+    e.preventDefault();
+    document.getElementById("agregarVentaBtn").click();
+  }
+});
+
+cantidadVentaInput.addEventListener("keypress", function(e){
+  if(e.key === "Enter"){
+    e.preventDefault();
+    document.getElementById("agregarVentaBtn").click();
+  }
+});
+
+  /* =========================
+     CARGAR MÉTODOS DE PAGO
+  ========================= */
+  async function cargarMetodosPago() {
+    try {
+      const res = await fetch("/api/metodos-pago", { credentials:"include" });
+      if (!res.ok) throw new Error("Error cargando métodos");
+
+      const metodos = await res.json();
+      metodoPagoSelect.innerHTML = `<option value="">Seleccione método de pago</option>`;
+      metodos.forEach(m => metodoPagoSelect.innerHTML += `<option value="${m.id}">${m.nombre}</option>`);
+
+    } catch (err) { console.error("Error métodos de pago:", err); }
+  }
+  cargarMetodosPago();
+
+  /* =========================
+     CARGAR PRODUCTOS
+  ========================= */
+  async function cargarProductos() {
+    try {
+      const res = await fetch("/vendedor/productos", { credentials:"include" });
+      if (!res.ok) throw new Error("Error cargando productos");
+
+      productos = await res.json();
+      renderProductos(productos);
+    } catch(err) {
+      console.error(err);
+      alert("No se pudieron cargar los productos");
+    }
+  }
+
+  /* =========================
+     RENDER TABLA PRODUCTOS
+  ========================= */
+  function renderProductos(data) {
+    productBody.innerHTML = "";
+    data.forEach(p => {
+      productBody.innerHTML += `
+        <tr>
+          <td><img src="${p.imagen}" width="50"></td>
+          <td>${p.codigo}</td>
+          <td>${p.producto}</td>
+          <td>${p.genero}</td>
+          <td>${p.categoria}</td>
+          <td>${p.subcategoria}</td>
+          <td>${p.color}</td>
+          <td>${p.talle}</td>
+          <td>$${p.precio_venta}</td>
+          <td>${p.stock}</td>
+        </tr>`;
+    });
+  }
+
+  /* =========================
+     BUSCADOR PRODUCTOS
+  ========================= */
+  searchInput.addEventListener("input", () => {
+    const texto = searchInput.value.toLowerCase().trim();
+    const filtrados = productos.filter(p =>
+      p.codigo.toLowerCase().includes(texto) ||
+      p.producto.toLowerCase().includes(texto) ||
+      p.color.toLowerCase().includes(texto) ||
+      p.talle.toLowerCase().includes(texto) ||
+      p.categoria.toLowerCase().includes(texto) ||
+      p.subcategoria.toLowerCase().includes(texto)
+    );
+    renderProductos(filtrados);
+  });
+
+  /* =========================
+     SELECCIÓN VARIANTES
+  ========================= */
+  codigoVentaInput.addEventListener("input", () => {
+    const codigo = codigoVentaInput.value.trim().toLowerCase();
+    const variantes = productos.filter(p => p.codigo.toLowerCase() === codigo);
+    if (!variantes.length) return limpiarVenta();
+
+    // llenar select color
+    const coloresUnicos = [...new Set(variantes.map(v => v.color))];
+    vColorSelect.innerHTML = coloresUnicos.map(c => `<option value="${c}">${c}</option>`).join("");
+
+    const actualizarTalles = () => {
+      const color = vColorSelect.value;
+      const talles = variantes.filter(v => v.color===color).map(v=>v.talle);
+      vTalleSelect.innerHTML = talles.map(t=>`<option value="${t}">${t}</option>`).join("");
+      actualizarProductoSeleccionado();
+    };
+
+    const actualizarProductoSeleccionado = () => {
+      const color = vColorSelect.value;
+      const talle = vTalleSelect.value;
+      productoVenta = variantes.find(v => v.color===color && v.talle===talle);
+      if (!productoVenta) return limpiarVenta();
+
+      vProducto.textContent = productoVenta.producto;
+      vCategoria.textContent = productoVenta.categoria;
+      vPrecio.textContent = productoVenta.precio_venta;
+      vStock.textContent = productoVenta.stock;
+      ventaImagen.src = productoVenta.imagen || "/imagenes/no-image.png";
+      precioVentaInput.value = productoVenta.precio_venta;
+    };
+
+    vColorSelect.onchange = actualizarTalles;
+    vTalleSelect.onchange = actualizarProductoSeleccionado;
+
+    actualizarTalles(); // inicializar talles
+  });
+
+  function limpiarVenta() {
+    productoVenta = null;
+    vProducto.textContent = "-";
+    vCategoria.textContent = "-";
+    vColorSelect.innerHTML = "";
+    vTalleSelect.innerHTML = "";
+    vPrecio.textContent = "0";
+    vStock.textContent = "0";
+    precioVentaInput.value = "";
+    ventaImagen.src = "/imagenes/no-image.png";
+  }
+
+  /* =========================
+     AGREGAR A VENTA
+  ========================= */
+  document.getElementById("agregarVentaBtn").onclick = () => {
+    if (!productoVenta) return alert("Seleccione un producto");
+    const cantidad = parseInt(cantidadVentaInput.value);
+    const precio = parseFloat(precioVentaInput.value);
+    const costo = parseFloat(productoVenta.precio_compra);
+
+    if (!cantidad || cantidad<=0) return alert("Cantidad inválida");
+    if (cantidad > productoVenta.stock){
+  return alert(`Stock insuficiente. Solo quedan ${productoVenta.stock}`);
+}
+    if (precio<costo) return alert(`⚠ No puedes vender por debajo de ($${costo})`);
+
+    carritoVenta.push({
+  producto_sucursal_id: productoVenta.producto_sucursal_id,
+  producto: productoVenta.producto,
+  color: productoVenta.color,
+  talle: productoVenta.talle,
+  precio,
+  cantidad,
+  subtotal: precio*cantidad
+});
+
+// SI ES LA ÚLTIMA UNIDAD
+if(productoVenta.stock === cantidad){
+  alert("⚠ Última unidad vendida");
+}
+
+// DESCONTAR STOCK
+productoVenta.stock -= cantidad;
+
+// ACTUALIZAR STOCK EN PANTALLA
+vStock.textContent = productoVenta.stock;
+
+
+
+renderVenta();
+// LIMPIAR FORMULARIO PARA SIGUIENTE PRODUCTO
+limpiarVenta();
+codigoVentaInput.value = "";
+cantidadVentaInput.value = "";
+codigoVentaInput.focus();
+  };
+
+  function renderVenta() {
+    ventaDetalle.innerHTML = "";
+    let total=0;
+    carritoVenta.forEach((item,index)=>{
+      total+=item.subtotal;
+      ventaDetalle.innerHTML += `
+        <tr>
+          <td>${item.producto}</td>
+          <td>${item.color}</td>
+          <td>${item.talle}</td>
+          <td>$${item.precio}</td>
+          <td>${item.cantidad}</td>
+          <td>$${item.subtotal}</td>
+          <td><button onclick="eliminarItem(${index})">X</button></td>
+        </tr>`;
+    });
+    ventaTotalSpan.textContent = total;
+  }
+
+ window.eliminarItem = (index)=>{
+
+  const item = carritoVenta[index];
+
+  // BUSCAR EL PRODUCTO REAL EN LA LISTA DE PRODUCTOS
+  const producto = productos.find(p => 
+    p.producto_sucursal_id === item.producto_sucursal_id
+  );
+
+  // DEVOLVER STOCK
+  if(producto){
+    producto.stock += item.cantidad;
+  }
+
+  carritoVenta.splice(index,1);
+  renderVenta();
+  // LIMPIAR FORMULARIO PARA SIGUIENTE PRODUCTO
+limpiarVenta();
+codigoVentaInput.value = "";
+cantidadVentaInput.value = "";
+codigoVentaInput.focus();
+};
+
+  /* =========================
+     CONFIRMAR VENTA
+  ========================= */
+  document.getElementById("confirmarVentaBtn").onclick = async () => {
+    if (!carritoVenta.length) return alert("No hay productos en la venta");
+    const metodo_pago_id = metodoPagoSelect.value;
+    if(!metodo_pago_id) return alert("Seleccione método de pago");
+
+    try {
+      const res = await fetch("/ventas",{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body: JSON.stringify({
+          usuario_id: user.id,
+          sucursal_id: user.sucursal_id,
+          metodo_pago_id,
+          total: carritoVenta.reduce((acc,i)=>acc+i.subtotal,0),
+          detalles: carritoVenta
+        })
+      });
+      const text = await res.text();
+      let data;
+      try { data = JSON.parse(text); } catch { throw new Error("El servidor no devolvió JSON"); }
+      if(!res.ok) throw new Error(data.error||"Error al registrar venta");
+
+      alert("Venta registrada correctamente ✔");
+      carritoVenta=[];
+      renderVenta();
+      limpiarVenta();
+      await cargarProductos();
+    } catch(err){ alert("Error: "+err.message); }
+  };
+
+  /* =========================
+     PANEL
+  ========================= */
+  btnAbrirVenta.onclick = ()=>{panelProductos.style.display="none"; panelVenta.style.display="block";}
+  btnVolverProductos.onclick = ()=>{panelVenta.style.display="none"; panelProductos.style.display="block";}
+
+  cargarProductos();
+
+  /* =========================
+     HISTORIAL VENTAS
+  ========================= */
+  document.getElementById("btnHistorialVentas").addEventListener("click", () => {
+    fetch("/vendedor/ventas")
+      .then(res=>res.json())
+      .then(data=>{
+        const main = document.querySelector("main");
+        main.innerHTML = `
+          <button id="btnVolverHistorial" class="btn-volver">⬅ Volver</button>
+          <h2>Historial de Ventas</h2>
+          <table class="tabla-ventas">
+            <thead>
+<tr>
+<th>ID</th>
+<th>Fecha</th>
+<th>Sucursal</th>
+<th>Vendedor</th>
+<th>Método</th>
+<th>Total</th>
+<th>Detalle</th>
+</tr>
+</thead>
+            <tbody>
+              ${data.map(v=>`
+                <tr>
+                  <td>${v.id}</td>
+<td>${new Date(v.fecha).toLocaleString()}</td>
+<td>${v.sucursal}</td>
+<td>${v.vendedor}</td>
+<td>${v.metodo_pago}</td>
+<td>$${v.total}</td>
+                  <td><button onclick="verDetalleVenta(${v.id})">Ver</button></td>
+                </tr>`).join("")}
+            </tbody>
+          </table>`;
+        document.getElementById("btnVolverHistorial").addEventListener("click",()=>location.reload());
+      });
+  });
+
+  window.verDetalleVenta = (ventaId)=>{
+    fetch(`/ventas/${ventaId}/detalle`)
+      .then(res=>res.json())
+      .then(data=>{
+        alert(data.map(p=>`${p.nombre} ${p.color} ${p.talle} x${p.cantidad} - $${p.subtotal}`).join("\n"));
+      });
+  };
+});
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
