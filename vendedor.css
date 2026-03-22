@@ -1,0 +1,108 @@
+/* panel_vendedor.css */
+
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* Body */
+body {
+  background-color: #f5f5f5;
+  color: #333;
+}
+
+/* Header */
+.header {
+  background-color: #3f51b5;
+  color: white;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header h1 {
+  font-size: 1.5rem;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-info span {
+  font-weight: bold;
+}
+
+.user-info button {
+  padding: 5px 10px;
+  border: none;
+  background-color: #ff5252;
+  color: white;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.user-info button:hover {
+  background-color: #e04848;
+}
+
+/* Container principal */
+.container {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Buscador y filtros */
+.search-box {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+  gap: 10px;
+}
+
+.search-box input,
+.search-box select {
+  padding: 8px;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+/* Tabla de productos */
+.product-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: white;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.product-table th,
+.product-table td {
+  padding: 10px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+.product-table th {
+  background-color: #3f51b5;
+  color: white;
+}
+
+.product-table tr:hover {
+  background-color: #f1f1f1;
+}
+
+.product-table img {
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+
+

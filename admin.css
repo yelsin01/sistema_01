@@ -1,0 +1,158 @@
+/* ===============================
+   ESTILOS GENERALES
+=============================== */
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: #f4f4f7;
+  color: #333;
+}
+
+/* ===============================
+   HEADER
+=============================== */
+.header {
+  width: 100%;
+  background: #1f2937; /* gris oscuro */
+  color: white;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+#logoutBtn {
+  background: #dc2626;
+  border: none;
+  color: white;
+  padding: 7px 14px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+#logoutBtn:hover {
+  background: #b91c1c;
+}
+
+/* ===============================
+   SIDEBAR
+=============================== */
+.sidebar {
+  width: 220px;
+  background: #111827;
+  position: fixed;
+  top: 60px;
+  bottom: 0;
+  left: 0;
+  padding-top: 10px;
+  color: #cbd5e1;
+  box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+}
+
+.sidebar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sidebar ul li {
+  padding: 15px 20px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: 0.2s ease-in-out;
+}
+
+.sidebar ul li:hover {
+  background: #374151;
+  color: white;
+}
+
+.sidebar ul li.active {
+  background: #2563eb;
+  color: white;
+}
+
+/* ===============================
+   CONTENIDO PRINCIPAL
+=============================== */
+.content {
+  margin-left: 220px;
+  padding: 25px;
+}
+
+/* Tarjetas / Secciones */
+.box {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+  animation: fadeIn .3s ease-in-out;
+}
+
+.hidden {
+  display: none;
+}
+
+.visible {
+  display: block;
+}
+
+.box h2 {
+  margin-top: 0;
+  border-bottom: 2px solid #e5e7eb;
+  padding-bottom: 10px;
+}
+
+/* ===============================
+   ANIMACIONES
+=============================== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===============================
+   RESPONSIVE
+=============================== */
+@media (max-width: 900px) {
+  .sidebar {
+    width: 170px;
+  }
+  .content {
+    margin-left: 170px;
+  }
+}
+
+@media (max-width: 700px) {
+  .sidebar {
+    position: absolute;
+    width: 160px;
+  }
+  .content {
+    margin-left: 160px;
+  }
+}
+
+@media (max-width: 600px) {
+  .sidebar {
+    display: none;
+  }
+  .content {
+    margin-left: 0;
+  }
+}
+
+
+
